@@ -42,3 +42,6 @@ yarn-error.*
 
 # Claude Code yerel ayarları
 .claude/
+
+# Yapay zekâ aracı yönergesi (projeye ait değil)
+AGENTS.md
