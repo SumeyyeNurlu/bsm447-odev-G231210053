@@ -1,0 +1,614 @@
+<title>Yörünge Marka Kiti</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: ay tozu zemin üzerinde beyaz kâğıt kartlar ve çıkartma gibi yamuk etiketler; lacivert sadece mürekkep ve küçük vurgu (tek görünüm, açık). */
+:root{
+  --uzay:#0E1130;      /* sayfa zemini */
+  --gece:#1B1F4D;      /* ana marka rengi / mürekkep */
+  --gece-2:#262B66;
+  --ay:#F1EEE4;        /* ay tozu */
+  --ay-2:#E2DDCD;
+  --mars:#E8643A;
+  --gunes:#F6C945;
+  --nebula:#8FC3EE;
+  --pembe:#F2B5C2;
+  --soluk:#A9ADD3;     /* koyu yüzeylerde ikincil metin */
+  --ikincil:#565A87;   /* açık zeminde ikincil metin */
+  --kart:#FFFFFF;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-accent:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --f-body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--ay);color:var(--gece);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(1px 1px at 12% 8%,#1B1F4D33 50%,transparent 51%),radial-gradient(1px 1px at 78% 14%,#1B1F4D2a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 3%,#1B1F4D40 50%,transparent 51%),radial-gradient(1px 1px at 91% 31%,#1B1F4D26 50%,transparent 51%),radial-gradient(1px 1px at 6% 41%,#1B1F4D2a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 63% 22%,#1B1F4D30 50%,transparent 51%);
+  background-size:100% 1400px}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.1}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:600;letter-spacing:.01em}
+p{margin:0}
+em.s{font-family:var(--f-accent);font-style:italic;font-weight:400;letter-spacing:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mars)}
+.lead{max-width:62ch;color:var(--ikincil);font-size:17px}
+section{display:flex;flex-direction:column;gap:28px}
+.sec-head{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--kart);color:var(--gece);border-radius:28px;padding:clamp(20px,4vw,40px)}
+.panel .lead{color:#4A4E78}
+
+/* --- Wordmark --- */
+.wm{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;display:inline-flex;align-items:baseline}
+.wm svg{height:.96em;width:.7em;vertical-align:-.04em;overflow:visible;margin:0 .01em}
+
+/* --- Hero --- */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero .wm{font-size:clamp(52px,10vw,118px);color:var(--gece)}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.tagline{font-family:var(--f-accent);font-style:italic;font-size:clamp(26px,3.6vw,38px);line-height:1.15;color:var(--gece)}
+.tagline b{font-style:normal;font-family:var(--f-display);font-weight:600;font-size:.62em;color:var(--mars);letter-spacing:.02em}
+.hero-art{position:relative;display:grid;place-items:center;min-height:320px}
+.hero-art .orb{position:absolute;width:min(360px,90%);aspect-ratio:1;border-radius:50%;background:var(--nebula);box-shadow:0 0 0 14px #8FC3EE40,0 0 0 30px #8FC3EE1f}
+.hero-art .aycan{position:relative;width:min(230px,62%);animation:suzul 6s ease-in-out infinite}
+.sticker{position:absolute;font-family:var(--f-display);font-weight:600;font-size:12px;padding:7px 12px;border-radius:999px;color:var(--gece);box-shadow:0 3px 0 #0006}
+@keyframes suzul{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art .aycan{animation:none}}
+
+/* --- Story --- */
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.story > div{background:var(--kart);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.story .k{font-family:var(--f-mono);font-size:12px;color:var(--mars);letter-spacing:.08em;text-transform:uppercase}
+.story p{color:var(--ikincil);font-size:15px}
+
+/* --- Logo --- */
+.logo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.lc{border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:200px}
+.lc .cap{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.lc .stage{flex:1;display:grid;place-items:center}
+.lc-a{grid-column:span 4;background:var(--kart);color:var(--gece)}
+.lc-a .wm{font-size:clamp(44px,7vw,84px)}
+.lc-b{grid-column:span 2;background:var(--gece);color:var(--ay)}
+.lc-c{grid-column:span 2;background:var(--gunes);color:var(--gece)}
+.lc-d{grid-column:span 2;background:var(--nebula);color:var(--gece)}
+.lc-e{grid-column:span 2;background:var(--mars);color:var(--gece)}
+.lc .wm.m{font-size:40px}
+.appicons{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.appicon{border-radius:22.5%;background:var(--gece);display:grid;place-items:center;box-shadow:0 0 0 1px #ffffff1f}
+.appicon svg{width:62%;height:62%;overflow:visible}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rule{background:var(--kart);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.rule .demo{height:96px;border-radius:12px;background:var(--ay);display:grid;place-items:center;position:relative;overflow:hidden}
+.rule p{font-size:14px;color:var(--ikincil)}
+.rule .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em}
+.ok{color:#1E8A52}.no{color:#D2453B}
+
+/* --- Colors --- */
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw{border-radius:20px;overflow:hidden;background:var(--kart);display:flex;flex-direction:column}
+.sw .chip{height:150px;padding:14px;display:flex;align-items:flex-end;font-family:var(--f-accent);font-style:italic;font-size:26px;line-height:1}
+.sw .meta{padding:14px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.sw .meta b{font-family:var(--f-display);font-size:13px;font-weight:600}
+.sw .meta code{font-family:var(--f-mono);font-size:12px;color:var(--ikincil)}
+.sw .meta span{color:var(--ikincil)}
+.ratio{display:flex;height:30px;border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px #1B1F4D26}
+.ratio div{display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;color:var(--gece)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat{border-radius:16px;padding:16px;color:var(--gece);display:flex;flex-direction:column;gap:6px}
+.cat b{font-family:var(--f-display);font-size:14px}
+.cat span{font-size:13px}
+
+/* --- Type --- */
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ts{background:var(--kart);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ts .big{font-size:clamp(40px,6vw,64px);line-height:1;color:var(--gece);overflow-wrap:anywhere}
+.ts .role{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ikincil)}
+.ts p{color:var(--ikincil);font-size:14px}
+.scale{display:flex;flex-direction:column;gap:14px}
+.scale-row{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;border-top:1px solid #1B1F4D22;padding-top:12px}
+.scale-row code{font-family:var(--f-mono);font-size:11px;color:#6B6F98}
+
+/* --- Mascot --- */
+.mascots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mc{border-radius:22px;padding:18px 18px 20px;color:var(--gece);display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.mc svg{width:130px;height:140px;overflow:visible}
+.mc b{font-family:var(--f-display);font-size:14px}
+.mc span{font-size:13px;opacity:.8}
+
+/* --- Components --- */
+.comp{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.comp-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.clabel{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B6F98}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font-family:var(--f-display);font-weight:600;font-size:14px;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.btn:focus-visible{outline:3px solid var(--mars);outline-offset:3px}
+.btn-p{background:var(--gece);color:var(--ay);box-shadow:0 4px 0 #0B0D26}
+.btn-p:active{transform:translateY(3px);box-shadow:0 1px 0 #0B0D26}
+.btn-s{background:transparent;color:var(--gece);box-shadow:inset 0 0 0 2px var(--gece)}
+.btn-y{background:var(--gunes);color:var(--gece);box-shadow:0 4px 0 #B8901C}
+.pill{font-family:var(--f-display);font-weight:600;font-size:11px;letter-spacing:.04em;border-radius:999px;padding:6px 11px;color:var(--gece);display:inline-block}
+.p-mars{background:var(--mars)}.p-gunes{background:var(--gunes)}.p-neb{background:var(--nebula)}.p-pem{background:var(--pembe)}
+.ncard{background:var(--ay);border-radius:22px;padding:14px;display:grid;grid-template-columns:88px 1fr;gap:14px;box-shadow:0 2px 0 #1B1F4D1a,0 0 0 1px #1B1F4D12;align-items:center}
+.thumb{aspect-ratio:1;border-radius:16px;position:relative;overflow:hidden;max-width:100%}
+.ncard h4{font-family:var(--f-display);font-size:14px;font-weight:600;line-height:1.3;margin:6px 0 6px}
+.ncard small{font-family:var(--f-mono);font-size:11px;color:#6B6F98}
+.countdown{background:var(--gece);color:var(--ay);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.cd{display:flex;gap:8px;font-family:var(--f-mono);font-weight:700;font-size:clamp(22px,3.4vw,30px);font-variant-numeric:tabular-nums;align-items:baseline;flex-wrap:wrap}
+.cd span small{display:block;font-size:10px;font-weight:500;color:var(--soluk);letter-spacing:.1em;text-align:center}
+.cd i{font-style:normal;color:var(--mars)}
+
+/* --- Phones --- */
+.phones{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:12px 0}
+.phone-w{display:flex;flex-direction:column;gap:14px;align-items:center}
+.phone-w:nth-child(odd){transform:rotate(-2deg)}
+.phone-w:nth-child(even){transform:rotate(2deg) translateY(24px)}
+.phone-w .pcap{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ikincil)}
+.phone{width:248px;max-width:100%;aspect-ratio:9/19.3;border-radius:40px;border:7px solid #05061A;background:var(--ay);color:var(--gece);position:relative;overflow:hidden;box-shadow:0 30px 60px #0008,0 0 0 1px #ffffff1a;font-size:11px;line-height:1.35;display:flex;flex-direction:column}
+.phone::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:72px;height:20px;background:#05061A;border-radius:20px;z-index:5}
+.sbar{display:flex;justify-content:space-between;padding:10px 20px 0;font-weight:700;font-size:10px;height:30px;position:relative;z-index:4}
+.scr{flex:1;display:flex;flex-direction:column;padding:8px 14px 0;gap:10px;min-height:0}
+.ph-top{display:flex;justify-content:space-between;align-items:center}
+.ph-top .wm{font-size:17px}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--pembe);display:grid;place-items:center;overflow:hidden}
+.greet small{font-size:9.5px;color:#6B6F98;display:block}
+.greet b{font-family:var(--f-display);font-size:15px;font-weight:600}
+.greet b em{font-family:var(--f-accent);font-style:italic;font-weight:400;font-size:1.15em}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.day{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;border-radius:12px;font-size:9px;color:#6B6F98}
+.day b{font-size:10.5px;color:var(--gece)}
+.day.on{background:var(--gece);color:var(--soluk)}
+.day.on b{color:var(--ay)}
+.moon{width:11px;height:11px;border-radius:50%;background:var(--gunes);box-shadow:inset var(--x,0px) 0 0 0 var(--gece)}
+.day:not(.on) .moon{box-shadow:inset var(--x,0px) 0 0 0 var(--ay-2)}
+.chips{display:flex;gap:5px;overflow:hidden}
+.chips .pill{font-size:9px;padding:5px 9px;white-space:nowrap}
+.chips .pill.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gece)}
+.feat{border-radius:20px;background:var(--gece);color:var(--ay);padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;min-height:150px;justify-content:flex-end}
+.feat h5{font-family:var(--f-display);font-size:13px;font-weight:600;line-height:1.25;margin:0;position:relative}
+.feat .meta{font-family:var(--f-mono);font-size:8.5px;color:var(--soluk);position:relative}
+.mini{display:grid;grid-template-columns:46px 1fr;gap:9px;align-items:center;background:#fff;border-radius:14px;padding:7px}
+.mini .thumb{border-radius:10px}
+.mini h6{font-family:var(--f-display);font-size:9.5px;font-weight:600;margin:2px 0 0;line-height:1.3}
+.mini .pill{font-size:7.5px;padding:3px 6px}
+.nav{margin-top:auto;display:flex;justify-content:space-around;align-items:center;background:var(--gece);color:var(--soluk);margin-inline:-14px;padding:10px 10px 16px;border-radius:22px 22px 0 0}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .on{color:var(--gunes)}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px}
+.ob{background:var(--nebula)}
+.ob .scr{align-items:center;text-align:center;justify-content:flex-start;padding-top:20px;gap:14px}
+.ob h5{font-family:var(--f-display);font-size:21px;line-height:1.12;margin:0;font-weight:800}
+.ob h5 em{font-family:var(--f-accent);font-style:italic;font-weight:400;font-size:1.2em;color:var(--mars)}
+.ob p{font-size:11px;color:#2E3366;max-width:24ch}
+.dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:9px;background:#1B1F4D44}.dots i.on{width:18px;background:var(--gece)}
+.ob .go{margin-top:auto;margin-bottom:20px;align-self:stretch;font-family:var(--f-display);font-weight:600;font-size:12px;background:var(--gece);color:var(--ay);border-radius:999px;padding:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 #0B0D26}
+.ob .go span{width:24px;height:24px;border-radius:50%;background:var(--gunes);display:grid;place-items:center;color:var(--gece)}
+.dark-ph{background:var(--gece);color:var(--ay)}
+.dark-ph .greet small{color:var(--soluk)}
+.lrow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #ffffff14}
+.lrow .d{font-family:var(--f-mono);text-align:center;font-size:8px;color:var(--soluk);line-height:1.2}
+.lrow .d b{display:block;font-size:13px;color:var(--ay)}
+.lrow h6{font-family:var(--f-display);font-size:9.5px;font-weight:600;margin:0}
+.lrow small{font-size:8.5px;color:var(--soluk)}
+.bigcd{background:var(--mars);color:var(--gece);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.bigcd .cd{font-size:19px;gap:4px}
+.bigcd .cd span small{color:#5A2414}
+.bigcd .cd i{color:var(--gece)}
+.sky{border-radius:18px;background:linear-gradient(180deg,#0E1130 0%,#262B66 100%);height:150px;position:relative;overflow:hidden}
+.vis{display:flex;flex-direction:column;gap:7px}
+.vrow{display:grid;grid-template-columns:62px 1fr 38px;gap:8px;align-items:center;font-size:9.5px}
+.vrow b{font-family:var(--f-display);font-weight:600;font-size:9.5px}
+.bar{height:7px;border-radius:9px;background:var(--ay-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.vrow code{font-family:var(--f-mono);font-size:9px;text-align:right}
+
+/* --- Voice --- */
+.voice{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vc{background:var(--kart);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.vc .say{font-family:var(--f-accent);font-style:italic;font-size:22px;line-height:1.2;color:var(--gece)}
+.vc .not{font-size:14px;color:var(--ikincil);text-decoration:line-through;text-decoration-color:var(--mars)}
+.vc p{font-size:14px;color:var(--ikincil)}
+.notice{font-family:var(--f-mono);font-size:11px;color:var(--ikincil);text-align:center;letter-spacing:.06em}
+
+@media (max-width:900px){
+  .hero,.comp{grid-template-columns:1fr}
+  .logo-grid{grid-template-columns:repeat(2,1fr)}
+  .lc-a,.lc-b,.lc-c,.lc-d,.lc-e{grid-column:span 2}
+  .swatches{grid-template-columns:repeat(3,1fr)}
+  .rules,.cats,.mascots{grid-template-columns:repeat(2,1fr)}
+  .story,.voice,.type-grid{grid-template-columns:1fr}
+  .phone-w:nth-child(even){transform:rotate(2deg)}
+}
+@media (max-width:520px){
+  .swatches{grid-template-columns:repeat(2,1fr)}
+  .rules,.cats,.mascots{grid-template-columns:1fr}
+  .scale-row{grid-template-columns:1fr;gap:4px}
+  .ncard{grid-template-columns:70px 1fr}
+}
+</style>
+
+<!-- Paylaşılan SVG parçaları -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Logodaki "ö": iki nokta = Güneş ve bir uydu, harf = gezegen, kesik çizgi = yörünge -->
+    <symbol id="o-mark" viewBox="0 0 100 140">
+      <g transform="rotate(-18 50 92)"><path d="M0 92 A50 13 0 0 1 100 92" fill="none" stroke="#E8643A" stroke-width="7" stroke-linecap="round"/></g>
+      <circle cx="50" cy="92" r="34" fill="none" stroke="currentColor" stroke-width="17"/>
+      <g transform="rotate(-18 50 92)"><path d="M0 92 A50 13 0 0 0 100 92" fill="none" stroke="#E8643A" stroke-width="7" stroke-linecap="round"/></g>
+      <circle cx="30" cy="20" r="11" fill="#F6C945"/>
+      <circle cx="70" cy="24" r="7" fill="#8FC3EE"/>
+    </symbol>
+    <!-- Maskot Aycan: gövde (yüzsüz) -->
+    <symbol id="aycan" viewBox="0 0 120 140">
+      <g transform="rotate(-14 60 64)"><path d="M3 64 A57 15 0 0 1 117 64" fill="none" stroke="#E8643A" stroke-width="6" stroke-linecap="round"/></g>
+      <ellipse cx="46" cy="118" rx="9" ry="6" fill="#1B1F4D"/>
+      <ellipse cx="74" cy="118" rx="9" ry="6" fill="#1B1F4D"/>
+      <circle cx="60" cy="64" r="46" fill="#F1EEE4" stroke="#1B1F4D" stroke-width="4"/>
+      <circle cx="84" cy="44" r="7" fill="#E2DDCD"/>
+      <circle cx="36" cy="92" r="5" fill="#E2DDCD"/>
+      <circle cx="90" cy="82" r="4" fill="#E2DDCD"/>
+      <circle cx="32" cy="40" r="3.5" fill="#E2DDCD"/>
+      <ellipse cx="38" cy="76" rx="7" ry="4" fill="#F2B5C2"/>
+      <ellipse cx="82" cy="76" rx="7" ry="4" fill="#F2B5C2"/>
+      <g transform="rotate(-14 60 64)"><path d="M3 64 A57 15 0 0 0 117 64" fill="none" stroke="#E8643A" stroke-width="6" stroke-linecap="round"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Marka kiti · v1 · Aralık 2026</span>
+      <div class="wm" aria-label="yörünge">y<svg aria-hidden="true"><use href="#o-mark"/></svg>rünge</div>
+      <p class="tagline">Evrenden bugün <em>ne haber?</em><br><b>UZAY HABERLERİ, CEBİNİZDE</b></p>
+      <p class="lead">Fırlatmaları, teleskop keşiflerini ve bu gece gökyüzünde neyi görebileceğini tek akışta anlatan bir mobil uygulama. Ton meraklı ve sıcak, bilgi her zaman doğru ve kaynaklı.</p>
+    </div>
+    <div class="hero-art">
+      <div class="orb"></div>
+      <svg class="aycan" viewBox="0 0 120 140" aria-label="Maskot Aycan el sallıyor">
+        <use href="#aycan"/>
+        <ellipse cx="47" cy="58" rx="4.5" ry="7.5" fill="#1B1F4D"/>
+        <ellipse cx="73" cy="58" rx="4.5" ry="7.5" fill="#1B1F4D"/>
+        <path d="M51 74 Q60 84 69 74" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M104 58 Q116 44 112 30" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M16 70 Q6 76 8 86" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="sticker" style="background:var(--gunes);top:8%;left:6%;transform:rotate(-8deg)">T−00:42:10</span>
+      <span class="sticker" style="background:var(--pembe);bottom:10%;right:4%;transform:rotate(6deg)">Bu gece: Jüpiter ♃</span>
+      <span class="sticker" style="background:var(--nebula);bottom:22%;left:0;transform:rotate(-4deg)">Merhaba, ben Aycan!</span>
+    </div>
+  </header>
+
+  <!-- HİKAYE -->
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">01 · İsim ve fikir</span>
+      <h2>Neden <em class="s">yörünge?</em></h2>
+      <p class="lead">Gönderdiğin örneklerden dört şey aldım: Loop'un sevimli maskotu ve tekrar eden günlük ritmi, XORE'nin sade uzay sahnesi, InRead'in cesur sarı-mavi renk blokları, seyahat günlüğünün çıkartma hissi ve italik vurgu yazıları.</p>
+    </div>
+    <div class="story">
+      <div><span class="k">Ritim</span><h3>Her gün aynı yere dönersin</h3><p>Yörünge bir döngüdür, tıpkı Loop gibi. Uygulama da her sabah yeni bir tur açar: günün haberleri, haftanın ay evreleri, bu gecenin gökyüzü.</p></div>
+      <div><span class="k">Türkçe</span><h3>"ö" ve "ü" logoya dönüşür</h3><p>Harflerin üstündeki noktalar Güneş ve bir uyduya, "o" harfi halkalı bir gezegene dönüşür. Logo sadece Türkçe bir kelimeyle mümkün.</p></div>
+      <div><span class="k">Kişilik</span><h3>Bilimsel ama dost canlısı</h3><p>Ciddi haberi sıcak bir dille veririz. Maskot Aycan, boş ekranlarda ve bildirimlerde eşlik eder, haberin önüne geçmez.</p></div>
+    </div>
+  </section>
+
+  <!-- LOGO -->
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">02 · Logo</span>
+      <h2>Kelime logo, işaret ve <em class="s">uygulama ikonu</em></h2>
+    </div>
+    <div class="logo-grid">
+      <div class="lc lc-a"><span class="cap">Ana logo · açık zemin</span><div class="stage"><div class="wm">y<svg aria-hidden="true"><use href="#o-mark"/></svg>rünge</div></div></div>
+      <div class="lc lc-b"><span class="cap">İşaret · tek başına</span><div class="stage"><svg viewBox="-10 0 120 140" width="110" height="128" style="color:var(--ay);overflow:visible" aria-label="Yörünge işareti"><use href="#o-mark"/></svg></div></div>
+      <div class="lc lc-c"><span class="cap">Güneş zemin</span><div class="stage"><div class="wm m">y<svg aria-hidden="true"><use href="#o-mark"/></svg>rünge</div></div></div>
+      <div class="lc lc-d"><span class="cap">Nebula zemin</span><div class="stage"><div class="wm m">y<svg aria-hidden="true"><use href="#o-mark"/></svg>rünge</div></div></div>
+      <div class="lc lc-e"><span class="cap">Mars zemin · halka gece rengine döner</span><div class="stage"><div class="wm m" style="--x:1">y<svg aria-hidden="true" viewBox="0 0 100 140"><g transform="rotate(-18 50 92)"><path d="M0 92 A50 13 0 0 1 100 92" fill="none" stroke="#F1EEE4" stroke-width="7" stroke-linecap="round"/></g><circle cx="50" cy="92" r="34" fill="none" stroke="currentColor" stroke-width="17"/><g transform="rotate(-18 50 92)"><path d="M0 92 A50 13 0 0 0 100 92" fill="none" stroke="#F1EEE4" stroke-width="7" stroke-linecap="round"/></g><circle cx="30" cy="20" r="11" fill="#F6C945"/><circle cx="70" cy="24" r="7" fill="#F1EEE4"/></svg>rünge</div></div></div>
+    </div>
+
+    <div class="panel" style="display:flex;flex-direction:column;gap:20px">
+      <div class="sec-head"><h3 style="font-size:20px">Uygulama ikonu</h3><p class="lead">Gece mavisi zemin, ortada gezegen. Küçük boyutlarda da okunur: iki nokta ve halka 29 px'te bile seçilir.</p></div>
+      <div class="appicons">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div class="appicon" style="width:180px;height:180px;max-width:100%"><svg viewBox="-12 -6 124 152" style="color:var(--ay)"><use href="#o-mark"/></svg></div><code class="clabel">1024 · App Store</code></div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div class="appicon" style="width:84px;height:84px"><svg viewBox="-12 -6 124 152" style="color:var(--ay)"><use href="#o-mark"/></svg></div><code class="clabel">180 · ana ekran</code></div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div class="appicon" style="width:58px;height:58px"><svg viewBox="-12 -6 124 152" style="color:var(--ay)"><use href="#o-mark"/></svg></div><code class="clabel">120 · spotlight</code></div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div class="appicon" style="width:29px;height:29px"><svg viewBox="-12 -6 124 152" style="color:var(--ay)"><use href="#o-mark"/></svg></div><code class="clabel">58 · ayarlar</code></div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div class="appicon" style="width:84px;height:84px;background:var(--gunes)"><svg viewBox="-12 -6 124 152" style="color:var(--gece)"><use href="#o-mark"/></svg></div><code class="clabel">alternatif · güneş</code></div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rule"><div class="demo"><div class="wm" style="font-size:26px;color:var(--gece);padding:0 26px;outline:1.5px dashed #8FC3EE88;outline-offset:6px">y<svg aria-hidden="true"><use href="#o-mark"/></svg>rünge</div></div><span class="tag ok">✓ BOŞLUK</span><p>Logonun her yanında en az bir "ö" genişliği kadar boşluk bırak.</p></div>
+      <div class="rule"><div class="demo"><div class="wm" style="font-size:26px;color:var(--gece);transform:scaleX(1.5)">y<svg aria-hidden="true"><use href="#o-mark"/></svg>rünge</div></div><span class="tag no">✕ ESNETME</span><p>Logoyu yatay ya da dikey olarak germe, oranları sabit kalsın.</p></div>
+      <div class="rule"><div class="demo" style="background:linear-gradient(90deg,#E8643A,#8FC3EE)"><div class="wm" style="font-size:26px;color:var(--ay)">y<svg aria-hidden="true"><use href="#o-mark"/></svg>rünge</div></div><span class="tag no">✕ GRADYAN ZEMİN</span><p>Logoyu sadece paletteki düz renklerin üstüne koy.</p></div>
+      <div class="rule"><div class="demo"><div class="wm" style="font-size:26px;color:var(--gece);font-family:Georgia,serif;font-weight:400">yorunge</div></div><span class="tag no">✕ YAZIYLA YAZMA</span><p>Logoyu bir fontla yazma. Her zaman çizilmiş dosyayı kullan.</p></div>
+    </div>
+  </section>
+
+  <!-- RENK -->
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">03 · Renk</span>
+      <h2>Ay tozu zemin, <em class="s">gök cisimleri</em> vurgu</h2>
+      <p class="lead">Her renk gerçek bir gök cisminden geliyor. Zemin ay tozu, lacivert sadece yazı ve küçük vurgularda. Gece kullanımı için isteğe bağlı bir koyu tema var (fırlatma ekranındaki gibi).</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#0E1130;color:var(--ay);box-shadow:inset 0 0 0 1px #ffffff22">Uzay</div><div class="meta"><b>Uzay</b><code>#0E1130</code><span>Koyu tema zemini</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--gece);color:var(--ay);box-shadow:inset 0 0 0 1px #ffffff22">Gece</div><div class="meta"><b>Gece mavisi</b><code>#1B1F4D</code><span>Ana renk, metin, kartlar</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ay);color:var(--gece);box-shadow:inset 0 0 0 1px #1B1F4D1f">Ay tozu</div><div class="meta"><b>Ay tozu</b><code>#F1EEE4</code><span>Açık tema zemini</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--mars);color:var(--gece)">Mars</div><div class="meta"><b>Mars</b><code>#E8643A</code><span>Fırlatma, canlı, acil</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--gunes);color:var(--gece)">Güneş</div><div class="meta"><b>Güneş</b><code>#F6C945</code><span>Ana vurgu, butonlar</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--nebula);color:var(--gece)">Nebula</div><div class="meta"><b>Nebula</b><code>#8FC3EE</code><span>Gezegenler, bilgi</span></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span class="eyebrow" style="color:var(--ikincil)">Kullanım oranı · bir ekranda</span>
+      <div class="ratio">
+        <div style="flex:55;background:var(--ay)">%55 ay tozu</div>
+        <div style="flex:15;background:var(--kart)">%15 beyaz</div>
+        <div style="flex:12;background:var(--nebula)">%12</div>
+        <div style="flex:10;background:var(--gunes)">%10</div>
+        <div style="flex:5;background:var(--mars)">5</div>
+        <div style="flex:3;background:var(--gece);color:var(--ay)">3</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="color:var(--ikincil)">Haber kategorileri renkle ayrılır</span>
+      <div class="cats">
+        <div class="cat" style="background:var(--mars)"><b>Fırlatmalar</b><span>Roketler, görevler, geri sayımlar</span></div>
+        <div class="cat" style="background:var(--nebula)"><b>Gezegenler</b><span>Güneş Sistemi, ötegezegenler</span></div>
+        <div class="cat" style="background:var(--gunes)"><b>Gözlem</b><span>Teleskoplar, gökyüzü olayları</span></div>
+        <div class="cat" style="background:var(--pembe)"><b>İnsanlar</b><span>Astronotlar, bilim insanları <code style="font-family:var(--f-mono);font-size:11px">#F2B5C2</code></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TİPOGRAFİ -->
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">04 · Tipografi</span>
+      <h2>Geniş başlık, <em class="s">italik bir fısıltı</em></h2>
+      <p class="lead">Dört yazı ailesi, dördü de Google Fonts'ta ücretsiz ve Türkçe karakterleri tam destekliyor.</p>
+    </div>
+    <div class="type-grid">
+      <div class="ts"><div class="role"><span>Başlık</span><span>Unbounded · 600/800</span></div><div class="big" style="font-family:var(--f-display);font-weight:800">Ağır Şıklık</div><p>Geniş ve yuvarlak formları yörüngeleri hatırlatıyor. Başlıklarda, butonlarda ve etiketlerde kullan.</p></div>
+      <div class="ts"><div class="role"><span>Vurgu</span><span>Instrument Serif · italik</span></div><div class="big" style="font-family:var(--f-accent);font-style:italic">gökyüzüne bak</div><p>Başlığın içinde tek bir kelimeyi vurgulamak için. Bir başlıkta en fazla bir kez.</p></div>
+      <div class="ts"><div class="role"><span>Metin</span><span>DM Sans · 400/500/700</span></div><div class="big" style="font-family:var(--f-body);font-weight:500;font-size:clamp(30px,4vw,40px)">Işık 8 dakika 20 saniyede gelir.</div><p>Haber metinleri, açıklamalar, form alanları. 16 px altına inmesin.</p></div>
+      <div class="ts"><div class="role"><span>Veri</span><span>JetBrains Mono · 500/700</span></div><div class="big" style="font-family:var(--f-mono);font-weight:700;font-size:clamp(28px,4vw,40px)">T−02:14:37:09</div><p>Geri sayımlar, koordinatlar, saatler, mesafeler. Rakamlar alt alta hizalanır.</p></div>
+    </div>
+    <div class="panel scale">
+      <h3 style="font-size:18px">Uygulama içi yazı ölçeği</h3>
+      <div class="scale-row"><code>Display · 32/36</code><span style="font-family:var(--f-display);font-weight:800;font-size:32px;line-height:1.1">Bu gece <em class="s">Jüpiter</em></span></div>
+      <div class="scale-row"><code>Başlık 1 · 22/28</code><span style="font-family:var(--f-display);font-weight:600;font-size:22px">Webb yeni bir ötegezegen atmosferi ölçtü</span></div>
+      <div class="scale-row"><code>Başlık 2 · 17/22</code><span style="font-family:var(--f-display);font-weight:600;font-size:17px">Geminid meteor yağmuru 13–14 Aralık'ta</span></div>
+      <div class="scale-row"><code>Metin · 16/24</code><span style="font-size:16px">Saatte 120'ye kadar meteor görülebilir. Şehir ışıklarından uzaklaşıp gözlerini 20 dakika karanlığa alıştır.</span></div>
+      <div class="scale-row"><code>Etiket · 12/16</code><span style="font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase">4 dk okuma · 2 saat önce</span></div>
+    </div>
+  </section>
+
+  <!-- MASKOT -->
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">05 · Maskot</span>
+      <h2>Tanışın: <em class="s">Aycan</em></h2>
+      <p class="lead">Halkasını kemer gibi takan küçük bir ay. Loop'taki karakter gibi boş ekranlarda, ilk açılışta ve bildirimlerde görünür. Haber kartlarının içine girmez, ciddi haberlerde (kaza, kayıp) hiç görünmez.</p>
+    </div>
+    <div class="mascots">
+      <div class="mc" style="background:var(--nebula)">
+        <svg viewBox="0 0 120 140" aria-hidden="true"><use href="#aycan"/><ellipse cx="47" cy="58" rx="4.5" ry="7.5" fill="#1B1F4D"/><ellipse cx="73" cy="58" rx="4.5" ry="7.5" fill="#1B1F4D"/><path d="M51 74 Q60 84 69 74" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/><path d="M104 58 Q116 44 112 30" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/></svg>
+        <b>Merhaba</b><span>İlk açılış, karşılama</span>
+      </div>
+      <div class="mc" style="background:var(--gunes)">
+        <svg viewBox="0 0 120 140" aria-hidden="true"><use href="#aycan"/><path d="M42 58 Q47 52 52 58" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/><path d="M68 58 Q73 52 78 58" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="78" rx="7" ry="8" fill="#1B1F4D"/><path d="M98 30 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4z" fill="#E8643A"/><path d="M16 40 l3 -7 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3z" fill="#1B1F4D"/></svg>
+        <b>Vay be!</b><span>Büyük keşif, son dakika</span>
+      </div>
+      <div class="mc" style="background:var(--pembe)">
+        <svg viewBox="0 0 120 140" aria-hidden="true"><use href="#aycan"/><path d="M41 60 Q47 64 53 60" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/><path d="M67 60 Q73 64 79 60" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/><path d="M54 76 Q60 79 66 76" fill="none" stroke="#1B1F4D" stroke-width="3.5" stroke-linecap="round"/><text x="92" y="30" font-family="Unbounded, sans-serif" font-weight="800" font-size="14" fill="#1B1F4D">z</text><text x="104" y="16" font-family="Unbounded, sans-serif" font-weight="800" font-size="10" fill="#1B1F4D">z</text></svg>
+        <b>Uykuda</b><span>Boş liste, kaydedilen yok</span>
+      </div>
+      <div class="mc" style="background:var(--kart)">
+        <svg viewBox="0 0 120 140" aria-hidden="true"><use href="#aycan"/><ellipse cx="47" cy="58" rx="4.5" ry="7.5" fill="#1B1F4D"/><circle cx="73" cy="58" r="10" fill="none" stroke="#1B1F4D" stroke-width="4"/><circle cx="73" cy="58" r="4" fill="#1B1F4D"/><path d="M82 52 L112 34" stroke="#1B1F4D" stroke-width="9" stroke-linecap="round"/><path d="M52 76 Q58 80 64 76" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/></svg>
+        <b>Gözlemde</b><span>Bu gece gökyüzü ekranı</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BİLEŞENLER -->
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">06 · Arayüz parçaları</span>
+      <h2>Butonlar, etiketler, <em class="s">kartlar</em></h2>
+    </div>
+    <div class="panel comp">
+      <div class="comp-col">
+        <span class="clabel">Butonlar · basınca 3 px aşağı iner</span>
+        <div class="row">
+          <button class="btn btn-y" id="b1" type="button">Yörüngeye gir →</button>
+          <button class="btn btn-p" id="b2" type="button">Habere git</button>
+          <button class="btn btn-s" id="b3" type="button">Kaydet</button>
+        </div>
+        <span class="clabel">Kategori etiketleri</span>
+        <div class="row">
+          <span class="pill p-mars">FIRLATMA</span><span class="pill p-neb">GEZEGEN</span><span class="pill p-gunes">GÖZLEM</span><span class="pill p-pem">İNSANLAR</span>
+          <span class="pill" style="background:var(--gece);color:var(--ay)">● CANLI</span>
+        </div>
+        <span class="clabel">Haber kartı</span>
+        <div class="ncard">
+          <div class="thumb" style="background:radial-gradient(circle at 60% 40%,#F6C945 0 18%,#E8643A 19% 30%,#1B1F4D 31%)"></div>
+          <div style="min-width:0"><span class="pill p-gunes" style="font-size:9px;padding:4px 8px">GÖZLEM</span><h4>Geminid meteor yağmuru 13–14 Aralık gecesi zirve yapacak</h4><small>3 dk · 1 saat önce</small></div>
+        </div>
+      </div>
+      <div class="comp-col">
+        <span class="clabel">Geri sayım</span>
+        <div class="countdown" aria-label="Örnek fırlatma geri sayımı">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span class="pill p-mars" style="font-size:9px">FIRLATMA</span><span style="font-family:var(--f-mono);font-size:11px;color:var(--soluk)">Örnek görev</span></div>
+          <div class="cd" id="cd"><span>02<small>GÜN</small></span><i>:</i><span>14<small>SA</small></span><i>:</i><span>37<small>DK</small></span><i>:</i><span>09<small>SN</small></span></div>
+          <span style="font-size:13px;color:var(--soluk)">Canlı yayını kaçırmamak için bildirim aç.</span>
+        </div>
+        <span class="clabel">Alt menü ikonları · 1.8 px çizgi, yuvarlak uç</span>
+        <div class="row" style="gap:22px;color:var(--gece)">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Akış"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Gökyüzü"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/><path d="M17 3v3M15.5 4.5h3"/></svg>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Fırlatmalar"><path d="M12 3c3 2.5 4 6 4 9l-2 4h-4l-2-4c0-3 1-6.5 4-9z"/><circle cx="12" cy="10" r="1.6"/><path d="M8 13l-3 3 3 1M16 13l3 3-3 1M11 19.5l1 1.5 1-1.5"/></svg>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Kaydedilenler"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>
+        </div>
+        <span class="clabel">Köşe yarıçapları</span>
+        <div class="row" style="gap:14px;align-items:flex-end">
+          <div style="width:56px;height:40px;border-radius:999px;background:var(--gunes)"></div><code class="clabel">tam · buton</code>
+          <div style="width:56px;height:56px;border-radius:22px;background:var(--nebula)"></div><code class="clabel">22 · kart</code>
+          <div style="width:44px;height:44px;border-radius:14px;background:var(--pembe)"></div><code class="clabel">14 · küçük</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EKRANLAR -->
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">07 · Ekranlar</span>
+      <h2>Uygulamada <em class="s">nasıl görünür?</em></h2>
+      <p class="lead">Dört ana ekran: karşılama, günün akışı, fırlatma takvimi ve bu gecenin gökyüzü. Akıştaki gün şeridi Loop'taki takvimden geliyor, ama her günün altında o gecenin ay evresi var.</p>
+    </div>
+    <div class="phones">
+
+      <!-- 1 Onboarding -->
+      <div class="phone-w"><div class="phone ob">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scr">
+          <span style="align-self:flex-end;font-size:10px;font-weight:700">Geç</span>
+          <svg viewBox="0 0 120 140" width="130" height="150" aria-hidden="true" style="overflow:visible"><use href="#aycan"/><ellipse cx="47" cy="58" rx="4.5" ry="7.5" fill="#1B1F4D"/><ellipse cx="73" cy="58" rx="4.5" ry="7.5" fill="#1B1F4D"/><path d="M51 74 Q60 84 69 74" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/><path d="M104 58 Q116 44 112 30" fill="none" stroke="#1B1F4D" stroke-width="4" stroke-linecap="round"/><circle cx="8" cy="20" r="4" fill="#F6C945"/><circle cx="114" cy="110" r="3" fill="#F1EEE4"/></svg>
+          <h5>Evren her gün <em>yeni</em> bir haber yollar</h5>
+          <p>Fırlatmalar, keşifler ve bu gece gökyüzünde görebileceklerin. Hepsi tek yerde.</p>
+          <div class="dots"><i class="on"></i><i></i><i></i></div>
+          <div class="go">Yörüngeye gir <span>→</span></div>
+        </div>
+      </div><span class="pcap">Karşılama</span></div>
+
+      <!-- 2 Feed -->
+      <div class="phone-w"><div class="phone">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scr">
+          <div class="ph-top"><div class="wm">y<svg aria-hidden="true"><use href="#o-mark"/></svg>rünge</div><div class="avatar"><svg viewBox="0 0 120 140" width="30" height="34"><use href="#aycan"/></svg></div></div>
+          <div class="greet"><small>Salı, 1 Aralık</small><b>Günaydın, <em>gezgin</em></b></div>
+          <div class="days">
+            <div class="day"><span>Pz</span><b>30</b><i class="moon" style="--x:5px"></i></div>
+            <div class="day on"><span>Sa</span><b>1</b><i class="moon" style="--x:4px"></i></div>
+            <div class="day"><span>Ça</span><b>2</b><i class="moon" style="--x:3px"></i></div>
+            <div class="day"><span>Pe</span><b>3</b><i class="moon" style="--x:2px"></i></div>
+            <div class="day"><span>Cu</span><b>4</b><i class="moon" style="--x:1px"></i></div>
+            <div class="day"><span>Ct</span><b>5</b><i class="moon" style="--x:-1px"></i></div>
+            <div class="day"><span>Pa</span><b>6</b><i class="moon" style="--x:-3px"></i></div>
+          </div>
+          <div class="chips"><span class="pill" style="background:var(--gece);color:var(--ay)">Tümü</span><span class="pill off">Fırlatma</span><span class="pill off">Gezegen</span><span class="pill off">Gözlem</span></div>
+          <div class="feat">
+            <svg viewBox="0 0 200 120" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="40" r="34" fill="#E8643A"/><circle cx="140" cy="30" r="6" fill="#C24E28"/><circle cx="162" cy="52" r="4" fill="#C24E28"/><ellipse cx="150" cy="40" rx="56" ry="10" fill="none" stroke="#F6C945" stroke-width="2" transform="rotate(-15 150 40)"/><circle cx="30" cy="20" r="1.5" fill="#fff"/><circle cx="70" cy="45" r="1" fill="#fff"/><circle cx="100" cy="12" r="1.2" fill="#fff"/><rect x="0" y="60" width="200" height="60" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1F4D" stop-opacity="0"/><stop offset="1" stop-color="#1B1F4D"/></linearGradient></defs></svg>
+            <span class="pill p-neb" style="font-size:8px;padding:4px 8px;align-self:flex-start;position:relative;transform:rotate(-3deg)">GEZEGEN</span>
+            <h5>Mars'ta eski bir göl yatağında yeni kil izleri bulundu</h5>
+            <span class="meta">5 DK · 2 SAAT ÖNCE</span>
+          </div>
+          <div class="mini"><div class="thumb" style="background:radial-gradient(circle at 50% 45%,#F6C945 0 20%,#1B1F4D 21%)"></div><div><span class="pill p-gunes">GÖZLEM</span><h6>Geminid yağmuru 13–14 Aralık'ta zirvede</h6></div></div>
+          <div class="nav">
+            <div class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Akış</div>
+            <div><svg viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/></svg>Gökyüzü</div>
+            <div><svg viewBox="0 0 24 24"><path d="M12 3c3 2.5 4 6 4 9l-2 4h-4l-2-4c0-3 1-6.5 4-9z"/><circle cx="12" cy="10" r="1.6"/></svg>Fırlatma</div>
+            <div><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Kayıtlı</div>
+          </div>
+        </div>
+      </div><span class="pcap">Günün akışı</span></div>
+
+      <!-- 3 Launches -->
+      <div class="phone-w"><div class="phone dark-ph">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scr">
+          <div class="greet"><small>Önümüzdeki 30 gün</small><b>Fırlatma <em>takvimi</em></b></div>
+          <div class="bigcd">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--f-display);font-weight:600;font-size:10px">Sıradaki fırlatma</span><span style="font-family:var(--f-mono);font-size:8px">● CANLI YAYIN</span></div>
+            <div class="cd"><span>02<small>GÜN</small></span><i>:</i><span>14<small>SA</small></span><i>:</i><span>37<small>DK</small></span><i>:</i><span>09<small>SN</small></span></div>
+            <span style="font-size:9.5px">Haberleşme uydusu · Florida</span>
+          </div>
+          <div>
+            <div class="lrow"><div class="d">ARA<b>04</b></div><div><h6>Kargo ikmal görevi</h6><small>Uluslararası Uzay İstasyonu</small></div><span class="pill p-mars" style="font-size:7px;padding:3px 6px">ROKET</span></div>
+            <div class="lrow"><div class="d">ARA<b>09</b></div><div><h6>Yer gözlem uydusu</h6><small>Güneş eşzamanlı yörünge</small></div><span class="pill p-neb" style="font-size:7px;padding:3px 6px">UYDU</span></div>
+            <div class="lrow"><div class="d">ARA<b>17</b></div><div><h6>Ay yörüngesi test uçuşu</h6><small>Mürettebatsız</small></div><span class="pill p-gunes" style="font-size:7px;padding:3px 6px">AY</span></div>
+            <div class="lrow"><div class="d">ARA<b>22</b></div><div><h6>Mürettebat dönüşü</h6><small>4 astronot</small></div><span class="pill p-pem" style="font-size:7px;padding:3px 6px">İNSAN</span></div>
+          </div>
+          <div class="nav" style="background:#121538">
+            <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Akış</div>
+            <div><svg viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/></svg>Gökyüzü</div>
+            <div class="on"><svg viewBox="0 0 24 24"><path d="M12 3c3 2.5 4 6 4 9l-2 4h-4l-2-4c0-3 1-6.5 4-9z"/><circle cx="12" cy="10" r="1.6"/></svg>Fırlatma</div>
+            <div><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Kayıtlı</div>
+          </div>
+        </div>
+      </div><span class="pcap">Fırlatmalar · koyu</span></div>
+
+      <!-- 4 Sky tonight -->
+      <div class="phone-w"><div class="phone">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scr">
+          <div class="greet"><small>İstanbul · gün batımı 16:37</small><b>Bu gece <em>gökyüzü</em></b></div>
+          <div class="sky">
+            <svg viewBox="0 0 220 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M0 132 Q110 110 220 132 L220 150 L0 150z" fill="#0B0D26"/>
+              <path d="M20 120 Q110 -10 200 120" fill="none" stroke="#8FC3EE" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+              <circle cx="152" cy="50" r="7" fill="#F6C945"/><text x="164" y="46" font-family="JetBrains Mono, monospace" font-size="8" fill="#F1EEE4">Jüpiter</text>
+              <circle cx="62" cy="62" r="11" fill="#F1EEE4"/><circle cx="66" cy="60" r="10" fill="#1F2459"/><text x="34" y="86" font-family="JetBrains Mono, monospace" font-size="8" fill="#F1EEE4">Ay %78</text>
+              <circle cx="110" cy="30" r="3" fill="#E8643A"/><text x="116" y="28" font-family="JetBrains Mono, monospace" font-size="7" fill="#F1EEE4">Mars</text>
+              <circle cx="20" cy="20" r="1" fill="#fff"/><circle cx="190" cy="16" r="1.2" fill="#fff"/><circle cx="90" cy="70" r=".9" fill="#fff"/><circle cx="180" cy="90" r="1" fill="#fff"/><circle cx="40" cy="40" r=".8" fill="#fff"/>
+              <text x="8" y="146" font-family="JetBrains Mono, monospace" font-size="7" fill="#A9ADD3">D</text><text x="205" y="146" font-family="JetBrains Mono, monospace" font-size="7" fill="#A9ADD3">B</text>
+            </svg>
+          </div>
+          <div class="vis">
+            <span class="clabel" style="font-size:8px">Görünürlük</span>
+            <div class="vrow"><b>Jüpiter</b><div class="bar"><i style="width:92%;background:var(--gunes)"></i></div><code>22:40</code></div>
+            <div class="vrow"><b>Mars</b><div class="bar"><i style="width:64%;background:var(--mars)"></i></div><code>01:15</code></div>
+            <div class="vrow"><b>ISS geçişi</b><div class="bar"><i style="width:48%;background:var(--nebula)"></i></div><code>18:52</code></div>
+          </div>
+          <div class="mini" style="background:var(--pembe)"><svg viewBox="0 0 120 140" width="46" height="50" aria-hidden="true"><use href="#aycan"/><ellipse cx="47" cy="58" rx="4.5" ry="7.5" fill="#1B1F4D"/><circle cx="73" cy="58" r="10" fill="none" stroke="#1B1F4D" stroke-width="4"/><circle cx="73" cy="58" r="4" fill="#1B1F4D"/><path d="M82 52 L112 34" stroke="#1B1F4D" stroke-width="9" stroke-linecap="round"/></svg><div><h6 style="margin:0">Aycan'ın ipucu</h6><span style="font-size:9px">Bulut oranı %12. Dürbün yeterli!</span></div></div>
+          <div class="nav">
+            <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Akış</div>
+            <div class="on"><svg viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/></svg>Gökyüzü</div>
+            <div><svg viewBox="0 0 24 24"><path d="M12 3c3 2.5 4 6 4 9l-2 4h-4l-2-4c0-3 1-6.5 4-9z"/><circle cx="12" cy="10" r="1.6"/></svg>Fırlatma</div>
+            <div><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>Kayıtlı</div>
+          </div>
+        </div>
+      </div><span class="pcap">Bu gece gökyüzü</span></div>
+
+    </div>
+    <p class="notice">Ekranlardaki haberler, saatler ve görev adları tasarım için yazılmış örnek içeriktir.</p>
+  </section>
+
+  <!-- SES TONU -->
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">08 · Ses tonu</span>
+      <h2>Meraklı bir arkadaş gibi <em class="s">konuş</em></h2>
+      <p class="lead">Okur astrofizikçi değil ama zeki. Terimi kullan, sonra bir cümleyle açıkla. Abartma: evren zaten yeterince etkileyici.</p>
+    </div>
+    <div class="voice">
+      <div class="vc"><span class="eyebrow">Bildirim</span><p class="say">"Jüpiter bu gece 22:40'ta doğudan yükseliyor. Dürbünle uydularını bile görebilirsin."</p><p class="not">"ŞOK! Jüpiter'i görmek için SON ŞANS!!!"</p></div>
+      <div class="vc"><span class="eyebrow">Haber başlığı</span><p class="say">"Webb, 40 ışık yılı ötedeki bir gezegenin atmosferinde su buharı ölçtü"</p><p class="not">"Bilim insanları ikinci Dünya'yı buldu, işte detaylar"</p></div>
+      <div class="vc"><span class="eyebrow">Boş ekran</span><p class="say">"Henüz bir şey kaydetmedin. Aycan uyuyor, ilk haberini bekliyor."</p><p class="not">"Kayıt bulunamadı."</p></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// Bileşenler bölümündeki geri sayımı canlı tut (örnek: 2g 14s 37dk 9sn'den başlar)
+(function(){
+  var el=document.getElementById('cd'); if(!el) return;
+  var left=((2*24+14)*60+37)*60+9;
+  function pad(n){return String(n).padStart(2,'0')}
+  function draw(){
+    var d=Math.floor(left/86400),h=Math.floor(left%86400/3600),m=Math.floor(left%3600/60),s=left%60;
+    var parts=el.querySelectorAll('span');
+    [d,h,m,s].forEach(function(v,i){parts[i].firstChild.nodeValue=pad(v)});
+  }
+  setInterval(function(){ if(left>0){left--;draw();} },1000);
+})();
+</script>
