@@ -33,6 +33,12 @@
       ],
       "expo-font",
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "1052868f-dc5e-4153-808d-5574a6569f51"
+      }
+    },
+    "owner": "sumeyye.nurlu"
   }
 }
