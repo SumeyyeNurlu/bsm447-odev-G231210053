@@ -15,7 +15,7 @@
 | **Ek kural** | 1 · Aşağı çekince yenileme (pull-to-refresh) |
 | **Kalıcı veri yöntemi** | AsyncStorage (`@react-native-async-storage/async-storage`) |
 | **API** | `https://api.spaceflightnewsapi.net/v4/articles/?limit=30` |
-| **APK** | _bağlantı eklenecek_ |
+| **APK** | [Uzay Bülteni APK'sını indir](https://expo.dev/artifacts/eas/TIeHTlXiUUYKac73v6mRfq4eLZ2trSU10IOmUux4Axc.apk) |
 | **Ekran kaydı (≤ 1 dk)** | [tanitim.mp4 (44 sn)](https://github.com/SumeyyeNurlu/bsm447-odev-G231210053/blob/main/docs/tanitim.mp4) |
 
 ## Ekran görüntüleri
