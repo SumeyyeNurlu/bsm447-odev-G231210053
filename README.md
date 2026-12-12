@@ -16,7 +16,7 @@
 | **Kalıcı veri yöntemi** | AsyncStorage (`@react-native-async-storage/async-storage`) |
 | **API** | `https://api.spaceflightnewsapi.net/v4/articles/?limit=30` |
 | **APK** | _bağlantı eklenecek_ |
-| **Ekran kaydı (≤ 1 dk)** | _bağlantı eklenecek_ |
+| **Ekran kaydı (≤ 1 dk)** | [tanitim.mp4 (44 sn)](https://github.com/SumeyyeNurlu/bsm447-odev-G231210053/blob/main/docs/tanitim.mp4) |
 
 ## Ekran görüntüleri
 
