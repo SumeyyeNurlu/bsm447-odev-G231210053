@@ -3,10 +3,11 @@
 // Süsler: köşeden taşan küçük gezegen, yıldızlar, yarı saydam "cam" görünüm.
 // Animasyon: kart ilk göründüğünde aşağıdan kayarak belirir; kartlar sırayla gelir.
 import { useEffect, useRef } from 'react';
-import { Animated, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme';
 import { timeAgo } from '../utils/time';
 import { Planet, PLANETS } from './PlanetLoader';
+import NewsImage from './NewsImage';
 
 export default function NewsCard({ article, onPress, index = 0 }) {
   // Her haber için id'ye göre bir gezegen seç: aynı haber hep aynı gezegeni alır
@@ -41,7 +42,8 @@ export default function NewsCard({ article, onPress, index = 0 }) {
           ✦ ·  ✧
         </Text>
 
-        <Image source={{ uri: article.image_url }} style={styles.image} />
+        {/* Görsel yüklenemezse yerinde gezegen görünür */}
+        <NewsImage uri={article.image_url} style={styles.image} planetIndex={article.id + 1} planetSize={30} />
         <View style={styles.body}>
           <Text style={styles.site}>{article.news_site}</Text>
           <Text style={styles.title} numberOfLines={3}>
@@ -97,7 +99,6 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 12,
     borderTopRightRadius: 12,
     borderBottomLeftRadius: 8,
-    backgroundColor: colors.cardBorder, // görsel yüklenene kadar görünen renk
   },
   body: {
     flex: 1,

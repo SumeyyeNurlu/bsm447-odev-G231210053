@@ -12,6 +12,7 @@ import { Animated, Linking, Pressable, StyleSheet, Text, View } from 'react-nati
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import NewsImage from '../components/NewsImage';
 import { useSaved } from '../context/SavedContext';
 import { colors, gradients } from '../theme';
 import { formatDate, timeAgo } from '../utils/time';
@@ -73,10 +74,10 @@ export default function DetailScreen({ route }) {
       })}
     >
       {/* Üstteki büyük görsel (paralaks) */}
-      <Animated.Image
-        source={{ uri: article.image_url }}
-        style={[styles.image, { transform: [{ translateY: imageTranslate }, { scale: imageScale }] }]}
-      />
+      <Animated.View style={{ transform: [{ translateY: imageTranslate }, { scale: imageScale }] }}>
+        {/* Görsel yüklenemezse yerinde büyük bir gezegen görünür */}
+        <NewsImage uri={article.image_url} style={styles.image} planetIndex={article.id + 1} planetSize={90} />
+      </Animated.View>
       {/* Görselin alt kısmı arka plan rengine erisin */}
       <LinearGradient colors={gradients.imageFade} style={styles.imageFade} />
 
